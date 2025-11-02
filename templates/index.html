@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Plate Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+        rel="stylesheet">
+
+    <link rel="icon" href="/static/favicon.ico" type="image/x-icon">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    
+</head>
+<body>
+
+
+    <header class="main-header border-bottom">
+        <nav class="navbar">
+            <div class="logos">
+                <img class="logo" src="/static/img.webp"> <!-- Replace with your own logo -->
+            </div>
+           
+            <div class="menus">
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="/templates/Docker.html">Docker</a></li>
+                    <li><a href="/templates/Detect.html">Detect</a></li>
+                    <li><a href="/templates/Resorces.html">Resources</a></li>
+                    <li><a href="/templates/Enterprise.html">Enterprise</a></li>
+                    <li><a href="/templates/Team.html">Team</a></li>
+                    <div class="as">
+                        <li class="start"><button>Get Started</button></li>
+                    </div>
+                    
+                </ul>
+            </div>
+            
+        </nav>
+    </header>
+    
+        <h1 class="heading-xlarge">
+            Automatic License Plate Recognition
+            <span style="display: block;">
+                <span id="dynamic-text" class="text-color-primary">Vehicles</span>
+                <span class="typed-cursor typed-cursor--blink">|</span>
+            </span>
+        </h1>
+        
+    
+
+    
+    
+
+
+    <div class="container">
+        <h1>Vehicle Plate Detection</h1>
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="file" id="image" name="image" required />
+            <button type="submit">Detect Plate</button>
+        
+        </form>
+       
+    
+
+        <div class="loader" id="loader"></div>
+
+        <div id="result">
+            <h2>Detected Vehicle Information:</h2>
+            <p><strong>Plate Number:</strong> <span id="plateNumber"></span></p>
+            <p><strong>Owner:</strong> <span id="owner"></span></p>
+            <p><strong>Vehicle Model:</strong> <span id="vehicleModel"></span></p>
+            <p><strong>Registration Date:</strong> <span id="registrationDate"></span></p>
+            <p class="error" id="error"></p>
+        </div>
+        
+    </div>
+    <div class="road">
+        <video autoplay muted loop>
+            <source src="/static/Car Running On Road.mp4" type="video/mp4">
+        </video>
+        
+    </div>
+
+    
+
+
+    <div class="container1">
+        <h2>Image Acquisition</h2>
+        
+        <!-- Webcam Capture -->
+        <div class="h">
+            <h3>Capture Image from Webcam</h3>
+            <div class="v">
+                <video id="video" autoplay></video>
+            </div>
+            
+            <button  id="capture-btn">Capture Photo</button>
+            <canvas id="canvas" style="display:none;"></canvas>
+        </div>
+        
+
+        
+
+        <!-- Submit Button -->
+        <button id="submit-btn">Submit Image for ALPR</button>
+        
+        <footer>
+            <p>© 2024 ALPR Project </p>
+        </footer>
+       
+        <script>
+            
+            // Webcam Capture Functionality
+            const video = document.getElementById('video');
+            const canvas = document.getElementById('canvas');
+            const captureBtn = document.getElementById('capture-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const uploadedImage = document.getElementById('uploaded-image');
+            const imageUploadInput = document.getElementById('image-upload');
+            
+            // Access the webcam
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then((stream) => {
+                    video.srcObject = stream;
+                })
+                .catch((err) => {
+                    console.error("Error accessing the webcam: ", err);
+                });
+            
+            // Capture image from the webcam when button is clicked
+            captureBtn.addEventListener('click', () => {
+                const context = canvas.getContext('2d');
+                canvas.width = video.videoWidth;
+                canvas.height = video.videoHeight;
+                context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+                // Show the captured image on the canvas
+                const imageDataUrl = canvas.toDataURL('image/png');
+                const imgElement = document.createElement('img');
+                imgElement.src = imageDataUrl;
+                imgElement.style.maxWidth = '100%';
+                document.body.appendChild(imgElement);  // For testing, append the captured image to the body
+            });
+            
+            // Upload an image
+            imageUploadInput.addEventListener('change', (event) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    uploadedImage.src = e.target.result;
+                    uploadedImage.style.display = 'block';
+                };
+                reader.readAsDataURL(event.target.files[0]);
+            });
+            
+            // Submit the image for ALPR
+            submitBtn.addEventListener('click', () => {
+                const formData = new FormData();
+                if (canvas.width > 0) {
+                    // Send captured image from webcam
+                    canvas.toBlob((blob) => {
+                        formData.append('image', blob, 'captured_image.png');
+                        submitImage(formData);
+                    });
+                } else if (uploadedImage.src) {
+                    // Send uploaded image
+                    const imgBlob = dataURLToBlob(uploadedImage.src);
+                    formData.append('image', imgBlob, 'uploaded_image.png');
+                    submitImage(formData);
+                }
+            });
+            
+            // Convert data URL to Blob
+            function dataURLToBlob(dataURL) {
+                const byteString = atob(dataURL.split(',')[1]);
+                const mimeString = dataURL.split(',')[0].split(':')[1].split(';')[0];
+                const ab = new ArrayBuffer(byteString.length);
+                const ia = new Uint8Array(ab);
+                for (let i = 0; i < byteString.length; i++) {
+                    ia[i] = byteString.charCodeAt(i);
+                }
+                return new Blob([ab], { type: mimeString });
+            }
+            
+            // Submit image to backend
+            function submitImage(formData) {
+                fetch('/process_image', {
+                    method: 'POST',
+                    body: formData
+                }).then(response => response.json())
+                  .then(result => {
+                      alert('License Plate Detected: ' + result.license_plate);
+                  })
+                  .catch(err => console.error('Error:', err));
+            }
+            </script>
+            
+    </div>
+    
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

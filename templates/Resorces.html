@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resources</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            background-color: #f9f9f9;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #0056b3;
+            border-radius: 4px;
+        }
+
+        /* Main Section */
+        main {
+            margin-top: 20px;
+        }
+
+        #resources h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        #resources p {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 1.1em;
+        }
+
+        /* Resources List */
+        .resources-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .resource-item {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .resource-item h3 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .resource-item p {
+            color: #555;
+            font-size: 1em;
+            margin-bottom: 10px;
+        }
+
+        .resource-item a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        /* Hover Effect for Resource Items */
+        .resource-item:hover {
+            transform: translateY(-10px);
+        }
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #555;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <main>
+        <section id="resources">
+            <h1>Resources</h1>
+            <p>Here are some valuable resources to help you understand the technology and tools used in our project.</p>
+
+            <div class="resources-list">
+                <div class="resource-item">
+                    <h3>Flask Framework Documentation</h3>
+                    <p>Flask is a micro web framework for Python. Learn about its capabilities and how to use it to build web applications.</p>
+                    <a href="https://flask.palletsprojects.com/" target="_blank">Visit Documentation</a>
+                </div>
+
+                <div class="resource-item">
+                    <h3>OpenCV: Open Source Computer Vision</h3>
+                    <p>OpenCV is an open-source computer vision and machine learning software library. It contains various tools for image processing.</p>
+                    <a href="https://opencv.org/" target="_blank">Visit OpenCV</a>
+                </div>
+
+                <div class="resource-item">
+                    <h3>Tesseract OCR</h3>
+                    <p>Tesseract is an OCR (optical character recognition) tool that can recognize over 100 languages out of the box.</p>
+                    <a href="https://github.com/tesseract-ocr/tesseract" target="_blank">Visit Tesseract</a>
+                </div>
+
+                <div class="resource-item">
+                    <h3>YOLOv8 Model</h3>
+                    <p>YOLOv8 is a powerful and accurate object detection model, widely used for real-time detection of objects such as license plates.</p>
+                    <a href="https://github.com/ultralytics/yolov8" target="_blank">Visit YOLOv8 GitHub</a>
+                </div>
+
+                <div class="resource-item">
+                    <h3>MySQL Documentation</h3>
+                    <p>MySQL is an open-source relational database management system. Learn how to use it to manage and query data for our project.</p>
+                    <a href="https://dev.mysql.com/doc/" target="_blank">Visit MySQL Docs</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Vehicle Plate Detection Project Team. All rights reserved.</p>
+    </footer>
+</body>
+</html>

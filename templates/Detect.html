@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vehicle Plate Detection</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            background-color: #f4f4f4;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #0056b3;
+            border-radius: 4px;
+        }
+
+        /* Main Section */
+        main {
+            margin-top: 20px;
+        }
+
+        #detect h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        #detect p {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .detect-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .detect-step {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            width: 80%;
+            max-width: 800px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+
+        .detect-step:hover {
+            transform: translateY(-10px);
+        }
+
+        .detect-step h2 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .detect-step p {
+            font-size: 1.1em;
+            color: #555;
+        }
+
+        .detect-step img {
+            width: 100%;
+            height: auto;
+            margin-top: 20px;
+            border-radius: 8px;
+        }
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #555;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+  
+
+    <main>
+        <section id="detect">
+            <h1>Vehicle Plate Detection</h1>
+            <p>Our vehicle plate detection system uses state-of-the-art technology to accurately identify license plates in various conditions.</p>
+
+            <div class="detect-container">
+
+                <div class="detect-step">
+                    <h2>Step 1: Image Upload</h2>
+                    <p>Start by uploading an image of the vehicle, which will be processed for license plate detection.</p>
+                    <img src="https://via.placeholder.com/600x400" alt="Image Upload Example">
+                </div>
+
+                <div class="detect-step">
+                    <h2>Step 2: License Plate Detection</h2>
+                    <p>The YOLOv8 model identifies the license plate from the uploaded image, even in challenging conditions such as varied backgrounds or multiple vehicles in the frame.</p>
+                    <img src="https://via.placeholder.com/600x400" alt="License Plate Detection Example">
+                </div>
+
+                <div class="detect-step">
+                    <h2>Step 3: OCR for Text Recognition</h2>
+                    <p>Once the plate is detected, Tesseract OCR is used to extract the text from the license plate with high accuracy.</p>
+                    <img src="https://via.placeholder.com/600x400" alt="OCR Text Recognition Example">
+                </div>
+
+                <div class="detect-step">
+                    <h2>Step 4: Database Query</h2>
+                    <p>Finally, the detected license plate number is queried against a MySQL database to retrieve relevant vehicle information.</p>
+                    <img src="https://via.placeholder.com/600x400" alt="Database Query Example">
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Vehicle Plate Detection Project Team. All rights reserved.</p>
+    </footer>
+</body>
+</html>

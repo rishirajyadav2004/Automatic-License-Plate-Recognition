@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker Setup</title>
+    <style>
+        /* General Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Body Styling */
+        body {
+            background-color: #f8f9fa;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        /* Header and Navigation */
+        header {
+            background-color: #007bff;
+            color: #fff;
+            padding: 10px 20px;
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav ul li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            padding: 8px 16px;
+            transition: background 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #0056b3;
+            border-radius: 4px;
+        }
+
+        /* Main Section */
+        main {
+            margin-top: 20px;
+        }
+
+        #docker h1 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #007bff;
+        }
+
+        #docker p {
+            text-align: center;
+            margin-bottom: 30px;
+            font-size: 1.1em;
+        }
+
+        .docker-container {
+            display: flex;
+            flex-direction: column;
+            gap: 30px;
+            margin: 20px auto;
+            max-width: 900px;
+        }
+
+        .docker-step {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .docker-step:hover {
+            transform: translateY(-10px);
+        }
+
+        .docker-step h2 {
+            color: #007bff;
+            margin-bottom: 10px;
+        }
+
+        .docker-step p {
+            font-size: 1.1em;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .docker-step code {
+            background-color: #f8f9fa;
+            padding: 5px;
+            border-radius: 4px;
+            color: #d63384;
+        }
+
+        /* Footer Styling */
+        footer {
+            text-align: center;
+            margin-top: 40px;
+            color: #555;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <main>
+        <section id="docker">
+            <h1>Docker Setup for Vehicle Plate Detection</h1>
+            <p>Docker simplifies the development, testing, and deployment of the vehicle plate detection project by containerizing the entire application stack.</p>
+
+            <div class="docker-container">
+
+                <div class="docker-step">
+                    <h2>Step 1: Install Docker</h2>
+                    <p>First, you need to install Docker on your system. Visit the official Docker website for installation instructions for your platform:</p>
+                    <p><a href="https://docs.docker.com/get-docker/" target="_blank">Install Docker</a></p>
+                </div>
+
+                <div class="docker-step">
+                    <h2>Step 2: Set Up Docker Compose</h2>
+                    <p>Docker Compose is a tool for defining and running multi-container Docker applications. Use the following command to install Docker Compose:</p>
+                    <pre><code>sudo curl -L "https://github.com/docker/compose/releases/download/1.29.2/docker-compose-$(uname -s)-$(uname -m)" -o /usr/local/bin/docker-compose</code></pre>
+                </div>
+
+                <div class="docker-step">
+                    <h2>Step 3: Create Dockerfile</h2>
+                    <p>Create a Dockerfile to define the application's environment, including Python, Flask, and necessary dependencies:</p>
+                    <pre><code>FROM python:3.9-slim
+
+WORKDIR /app
+COPY requirements.txt /app/
+RUN pip install --no-cache-dir -r requirements.txt
+COPY . /app/
+
+EXPOSE 5000
+CMD ["python", "app.py"]</code></pre>
+                    <p>This file configures the Docker container with all the necessary packages and dependencies.</p>
+                </div>
+
+                <div class="docker-step">
+                    <h2>Step 4: Build and Run Docker Containers</h2>
+                    <p>Now, build the Docker image and run the containers using Docker Compose:</p>
+                    <pre><code>docker-compose build</code></pre>
+                    <pre><code>docker-compose up</code></pre>
+                </div>
+
+                <div class="docker-step">
+                    <h2>Step 5: Access the Application</h2>
+                    <p>Once your Docker containers are up and running, you can access the application by navigating to <code>http://localhost:5000</code> in your web browser.</p>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Vehicle Plate Detection Project Team. All rights reserved.</p>
+    </footer>
+</body>
+</html>

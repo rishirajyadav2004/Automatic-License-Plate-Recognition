@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Team</title>
+    <style>
+        /* General Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* Body Styling */
+body {
+    background-color: #f9f9f9;
+    color: #333;
+    line-height: 1.6;
+    padding: 20px;
+}
+
+/* Header and Navigation */
+header {
+    background-color: #007bff;
+    color: #fff;
+    padding: 10px 20px;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    justify-content: space-around;
+}
+
+nav ul li a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: bold;
+    padding: 8px 16px;
+    transition: background 0.3s;
+}
+
+nav ul li a:hover {
+    background-color: #0056b3;
+    border-radius: 4px;
+}
+
+/* Main Section */
+main {
+    margin-top: 20px;
+}
+
+#team h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #007bff;
+}
+
+#team p {
+    text-align: center;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+}
+
+/* Team Member Section */
+.team-member {
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    margin: 20px auto;
+    width: 80%;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s;
+}
+
+.team-member h2 {
+    color: #007bff;
+    margin-bottom: 10px;
+    font-size: 1.5em;
+}
+
+.team-member p {
+    font-size: 1em;
+    line-height: 1.5;
+    color: #555;
+}
+
+/* Hover Effect for Team Member Cards */
+.team-member:hover {
+    transform: translateY(-10px);
+}
+
+/* Footer Styling */
+footer {
+    text-align: center;
+    margin-top: 40px;
+    color: #555;
+    font-size: 0.9em;
+}
+
+    </style>
+     <!-- Link to your CSS file for styling -->
+</head>
+<body>
+   
+
+    <main>
+        <section id="team">
+            <h1>Our Dedicated Team</h1>
+            <p>We are a passionate group of developers working collaboratively to bring innovation and accuracy to vehicle plate detection.</p>
+
+            <div class="team-member">
+                <h2>Rishiraj</h2>
+                <p>Rishiraj is our web development expert, responsible for designing and implementing a seamless and interactive frontend experience using Flask. He ensures that the application is user-friendly and functions smoothly.</p>
+            </div>
+
+            <div class="team-member">
+                <h2>Raju</h2>
+                <p>Raju specializes in backend development and database integration. He manages the MySQL database and ensures efficient and secure data handling. Raju also optimizes our Flask server for maximum performance.</p>
+            </div>
+
+            <div class="team-member">
+                <h2>Rishiraj , Raju</h2>
+                <p>We both are at the heart of model development and OCR integration, focusing on optimizing Tesseract OCR for accuracy and enhancing the YOLOv8 model for effective license plate detection. Your contributions drive the core functionality of our project.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2024 Vehicle Plate Detection Project Team. All rights reserved.</p>
+    </footer>
+</body>
+</html>
